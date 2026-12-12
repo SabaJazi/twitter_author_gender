@@ -81,9 +81,12 @@ twitter_author_gender/
 │   ├── train_no_rt.csv                 # Retweet-filtered dataset
 │   └── test.csv                        # Held-out test split
 ├── notebooks/
-│   ├── 01_data_curation_and_eda.ipynb  # Corpus merging, balancing, and length EDA
-│   ├── 02_bert_tokenizer_cnn.ipynb     # WordPiece tokenization + parallel Conv1D model
-│   └── 03_bert_finetuning_eval.ipynb   # BERT Transformer training, confusion matrix & error analysis
+│   └── eda_and_error_analysis.ipynb    # Corpus EDA, visualizations, and prediction error analysis
+├── src/
+│   ├── __init__.py
+│   ├── preprocess.py                   # Shard merging, retweet filtering, and emoji byte decoding
+│   ├── models.py                       # TF-Hub BERT classifier and Multi-Kernel 1D CNN architectures
+│   └── train.py                        # CLI training, evaluation, and model export script
 ├── requirements.txt
 └── README.md
 ```
@@ -104,8 +107,11 @@ source venv/bin/activate        # On Windows: venv\Scripts\activate
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Launch Jupyter Notebook
-jupyter notebook
+# 4. Preprocess raw tweet shards and decode emojis
+python -m src.preprocess
+
+# 5. Train and evaluate the BERT classifier
+python -m src.train --data data/train_no_rt.csv --epochs 5
 ```
 
 ---
