@@ -36,16 +36,16 @@ Short-form social media text presents distinct modeling challenges: strict chara
 
 ## Quickstart
 
-# 1. Clone the repository
+### 1. Clone the repository
 git clone [https://github.com/SabaJazi/twitter_author_gender.git](https://github.com/SabaJazi/twitter_author_gender.git)
 cd twitter_author_gender
 
-# 2. Create and activate a virtual environment
+### 2. Create and activate a virtual environment
 python -m venv venv
 source venv/bin/activate        # On Windows: venv\Scripts\activate
 
-# 3. Install dependencies
+### 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Run preprocessing, training, and evaluation
+### 4. Run preprocessing, training, and evaluation
 python src/main.py
