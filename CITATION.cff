@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite our IEEE CSCI 2024 paper as below."
+title: "Twitter Author Gender Classification via BERT and Emoji-Aware NLP"
+version: 1.0.0
+date-released: 2024-12-01
+url: "https://github.com/SabaJazi/twitter_author_gender"
+authors:
+  - family-names: "Jazi"
+    given-names: "Saba Y."
+    affiliation: "University of North Texas"
+preferred-citation:
+  type: conference-paper
+  title: "NLP Stylistic & Polarity Analysis in Short Text"
+  authors:
+    - family-names: "Jazi"
+      given-names: "Saba Y."
+  collection-title: "2024 International Conference on Computational Science and Computational Intelligence (CSCI)"
+  publisher:
+    name: "IEEE"
+  year: 2024
