@@ -49,3 +49,8 @@ pip install -r requirements.txt
 
 ### 4. Run preprocessing, training, and evaluation
 python src/main.py
+
+---
+
+### Ethical Considerations
+Automated author profiling models reflect statistical patterns present in historical social media corpora and can encode demographic or topical biases. This repository is intended strictly for academic research and NLP benchmarking—not for automated demographic inference in production decision-making.
