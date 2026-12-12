@@ -129,6 +129,7 @@ If you use this codebase or methodology in your research, please cite our IEEE C
   publisher = {IEEE},
   url       = {[https://github.com/SabaJazi/twitter_author_gender](https://github.com/SabaJazi/twitter_author_gender)}
 }
+```
 
 ---
 
