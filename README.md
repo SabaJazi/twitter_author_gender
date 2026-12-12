@@ -116,5 +116,21 @@ python -m src.train --data data/train_no_rt.csv --epochs 5
 
 ---
 
+## Citation
+
+If you use this codebase or methodology in your research, please cite our IEEE CSCI 2024 paper:
+
+```bibtex
+@inproceedings{jazi2024twitter_gender,
+  author    = {Jazi, Saba Y.},
+  title     = {NLP Stylistic \& Polarity Analysis in Short Text},
+  booktitle = {2024 International Conference on Computational Science and Computational Intelligence (CSCI)},
+  year      = {2024},
+  publisher = {IEEE},
+  url       = {[https://github.com/SabaJazi/twitter_author_gender](https://github.com/SabaJazi/twitter_author_gender)}
+}
+
+---
+
 ## Ethical Considerations
 Automated author profiling models reflect statistical patterns present in historical social media corpora and can encode demographic or topical biases. This repository is intended strictly for academic research and NLP benchmarking, not for automated demographic inference in production decision-making.
