@@ -11,13 +11,13 @@ An end-to-end natural language processing (NLP) and deep learning pipeline for *
 
 ## Overview
 
-Short-form social media text is noisy and information-dense: tweets average **15 words (123 characters)** and rely heavily on non-standard byte-encoded emojis, retweets, hashtags, and informal phrasing to convey author voice[cite: 11, 15]. This repository investigates how transformer representations and emoji-aware text normalization impact author gender classification:
+Short-form social media text is noisy and information-dense: tweets average **15 words (123 characters)** and rely heavily on non-standard byte-encoded emojis, retweets, hashtags, and informal phrasing to convey author voice. This repository investigates how transformer representations and emoji-aware text normalization impact author gender classification:
 
-- **Large-Scale Corpus Curation (`01_data_curation_and_eda.ipynb`):** Aggregated and balanced **99,519 tweets** (`49,762` Male, `49,757` Female) with stratified train/validation/test partitioning and retweet filtering (`train_no_rt.csv`) to prevent copied timeline leakage[cite: 11, 15].
-- **UTF-8 Byte-Level Emoji Decoding (`data/emojies.txt`):** Built a custom lookup dictionary across **842 Unicode byte sequences** (`\xF0\x9F\x98\x82` $\rightarrow$ `FACE WITH TEARS OF JOY`) alongside URL and HTML artifact stripping so emotional/stylistic emoji cues are preserved as semantic text tokens rather than discarded[cite: 9, 15].
+- **Large-Scale Corpus Curation (`01_data_curation_and_eda.ipynb`):** Aggregated and balanced **99,519 tweets** (`49,762` Male, `49,757` Female) with stratified train/validation/test partitioning and retweet filtering (`train_no_rt.csv`) to prevent copied timeline leakage.
+- **UTF-8 Byte-Level Emoji Decoding (`data/emojies.txt`):** Built a custom lookup dictionary across **842 Unicode byte sequences** (`\xF0\x9F\x98\x82` $\rightarrow$ `FACE WITH TEARS OF JOY`) alongside URL and HTML artifact stripping so emotional/stylistic emoji cues are preserved as semantic text tokens rather than discarded.
 - **Deep Learning & Transformer Modeling (`02_bert_tokenizer_cnn.ipynb`, `03_bert_finetuning_eval.ipynb`):**
-  1. **BERT WordPiece Tokenizer + Multi-Kernel 1D CNN:** Parallel `Conv1D` branches (`kernel_size = 2, 3, 4`) with global max pooling over WordPiece token sequences[cite: 13].
-  2. **Pretrained BERT (`bert_en_uncased_L-12_H-768_A-12`) Classifier:** End-to-end TensorFlow Hub BERT preprocessing and 12-layer Transformer encoding (`H=768, A=12`) paired with dropout regularization (`0.1`) and sigmoid classification[cite: 15].
+  1. **BERT WordPiece Tokenizer + Multi-Kernel 1D CNN:** Parallel `Conv1D` branches (`kernel_size = 2, 3, 4`) with global max pooling over WordPiece token sequences.
+  2. **Pretrained BERT (`bert_en_uncased_L-12_H-768_A-12`) Classifier:** End-to-end TensorFlow Hub BERT preprocessing and 12-layer Transformer encoding (`H=768, A=12`) paired with dropout regularization (`0.1`) and sigmoid classification.
 
 ---
 
@@ -44,21 +44,21 @@ Raw Male & Female Tweet Streams (99,519 posts)
                              ▼
             [3. Evaluation & Error Analysis]
               └── Accuracy, Precision, Recall & Confusion Matrix
-```[cite: 9, 11, 13, 15]
+```
 
 ---
 
 ## Results & Evaluation
 
-Evaluated on the held-out test set (`4,678` non-retweet posts), the **BERT (`L-12_H-768_A-12`)** classifier achieved **78.13% accuracy** with balanced performance across both classes[cite: 15]:
+Evaluated on the held-out test set (`4,678` non-retweet posts), the **BERT (`L-12_H-768_A-12`)** classifier achieved **78.13% accuracy** with balanced performance across both classes:
 
 | Metric / Class | Score | Details |
 | :--- | :---: | :--- |
-| **Test Accuracy** | **78.13%** | Held-out test evaluation (`loss: 0.4708`)[cite: 15] |
-| **Precision** | **76.00%** | Binary classification threshold `0.5`[cite: 15] |
-| **Recall** | **79.04%** | Binary classification threshold `0.5`[cite: 15] |
-| **Male Class Recall** | **77.31%** | `1,894` True Positives / `2,450` samples[cite: 15] |
-| **Female Class Recall** | **79.04%** | `1,761` True Positives / `2,228` samples[cite: 15] |
+| **Test Accuracy** | **78.13%** | Held-out test evaluation (`loss: 0.4708`) |
+| **Precision** | **76.00%** | Binary classification threshold `0.5` |
+| **Recall** | **79.04%** | Binary classification threshold `0.5` |
+| **Male Class Recall** | **77.31%** | `1,894` True Positives / `2,450` samples |
+| **Female Class Recall** | **79.04%** | `1,761` True Positives / `2,228` samples |
 
 ![BERT Confusion Matrix](assets/bert_confusion_matrix.png)
 
@@ -73,6 +73,9 @@ twitter_author_gender/
 │   ├── bert_training_curves.png        # Training accuracy, precision, recall, and loss curves
 │   └── bert_confusion_matrix.png       # Normalized test-set confusion matrix (78.13% accuracy)
 ├── data/
+│   ├── raw/
+│   │   ├── male/                       # Raw male author tweet CSV shards (49,762 posts)
+│   │   └── female/                     # Raw female author tweet CSV shards (49,757 posts)
 │   ├── emojies.txt                     # 842 UTF-8 byte sequence to text descriptions
 │   ├── train.csv                       # Full shuffled Male/Female dataset
 │   ├── train_no_rt.csv                 # Retweet-filtered dataset
@@ -83,7 +86,7 @@ twitter_author_gender/
 │   └── 03_bert_finetuning_eval.ipynb   # BERT Transformer training, confusion matrix & error analysis
 ├── requirements.txt
 └── README.md
-```[cite: 9, 11, 13, 15]
+```
 
 ---
 
@@ -108,4 +111,4 @@ jupyter notebook
 ---
 
 ## Ethical Considerations
-Automated author profiling models reflect statistical patterns present in historical social media corpora and can encode demographic or topical biases. This repository is intended strictly for academic research and NLP benchmarking, not for automated demographic inference in production decision-making[cite: 12].
+Automated author profiling models reflect statistical patterns present in historical social media corpora and can encode demographic or topical biases. This repository is intended strictly for academic research and NLP benchmarking, not for automated demographic inference in production decision-making.
