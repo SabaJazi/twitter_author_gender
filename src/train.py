@@ -41,7 +41,7 @@ def main(data_path: Path, use_demojified: bool, epochs: int, batch_size: int, sa
     print("Confusion Matrix:\n", confusion_matrix(y_test, y_predicted))
 
     save_dir.mkdir(parents=True, exist_ok=True)
-    model.save(save_dir / "bert_gender_model")
+    model.save(save_dir / "bert_gender_model.h5")
 
 
 if __name__ == "__main__":

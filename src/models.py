@@ -1,16 +1,17 @@
 import tensorflow as tf
 import tensorflow_hub as hub
 import tensorflow_text as text  # noqa: F401 (registers TF-Text ops for BERT)
-from tensorflow.keras import layers
+import tf_keras as keras
+from tf_keras import layers
 
 
 def build_bert_classifier(
     preprocess_url: str = "https://tfhub.dev/tensorflow/bert_en_uncased_preprocess/3",
     encoder_url: str = "https://tfhub.dev/tensorflow/bert_en_uncased_L-12_H-768_A-12/4",
     dropout_rate: float = 0.1,
-) -> tf.keras.Model:
+) -> keras.Model:
     """Build end-to-end TF-Hub BERT binary gender classification model."""
-    text_input = tf.keras.layers.Input(shape=(), dtype=tf.string, name="text")
+    text_input = layers.Input(shape=(), dtype=tf.string, name="text")
     preprocessor = hub.KerasLayer(preprocess_url, name="bert_preprocess")
     encoder = hub.KerasLayer(encoder_url, trainable=False, name="bert_encoder")
 
@@ -18,20 +19,20 @@ def build_bert_classifier(
     pooled = layers.Dropout(dropout_rate, name="dropout")(encoder_outputs["pooled_output"])
     output = layers.Dense(1, activation="sigmoid", name="output")(pooled)
 
-    model = tf.keras.Model(inputs=[text_input], outputs=[output], name="bert_gender_classifier")
+    model = keras.Model(inputs=[text_input], outputs=[output], name="bert_gender_classifier")
     model.compile(
         optimizer="adam",
         loss="binary_crossentropy",
         metrics=[
-            tf.keras.metrics.BinaryAccuracy(name="accuracy"),
-            tf.keras.metrics.Precision(name="precision"),
-            tf.keras.metrics.Recall(name="recall"),
+            keras.metrics.BinaryAccuracy(name="accuracy"),
+            keras.metrics.Precision(name="precision"),
+            keras.metrics.Recall(name="recall"),
         ],
     )
     return model
 
 
-class MultiKernelTextCNN(tf.keras.Model):
+class MultiKernelTextCNN(keras.Model):
     """Parallel 1D CNN classifier operating on WordPiece token sequences."""
 
     def __init__(
